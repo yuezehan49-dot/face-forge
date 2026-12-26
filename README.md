@@ -36,7 +36,14 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-Windows 完成安装后可双击 [run-faceforge.bat](run-faceforge.bat)，macOS 可双击 [启动幻颜.command](启动幻颜.command)。以下命令中的 `python` 指虚拟环境里的解释器。中文系统默认使用简体中文，其他系统默认英文。手动选择可用 `python run.py -l zh` 或 `python run.py -l en`。
+安装完成后，Windows 可双击 [run-faceforge.bat](run-faceforge.bat)，macOS 可双击 [启动幻颜.command](启动幻颜.command)。Windows 启动失败时，窗口会保留错误信息。可按[常见问题](docs/使用指南.md#常见问题)逐项排查。
+
+**界面和命令行帮助支持简体中文和英文**。中文系统默认显示简体中文，其他系统默认显示英文。旧快捷方式指定了其他语言时会自动使用英文。下表中的 `python` 指虚拟环境里的解释器。
+
+| 操作 | 简体中文 | English |
+| --- | --- | --- |
+| 启动桌面应用 | `python run.py -l zh` | `python run.py -l en` |
+| 查看分组帮助和示例 | `python run.py -l zh --help` | `python run.py -l en --help` |
 
 启动时会从 [Hugging Face 模型仓库](https://huggingface.co/hacksider/deep-live-cam) 下载换脸模型。首次分析人脸、检查内容或开启增强时会继续下载相应权重。下载期间请留意终端进度。网络受限时可按[模型放置清单](models/instructions.txt)手动安装。
 

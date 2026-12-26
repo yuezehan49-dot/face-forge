@@ -33,13 +33,13 @@ class LanguageManager:
         self.translations = {}
         if language_code == "en":
             return True
-        if not language_code.replace("-", "").isalpha():
+        # English is built in. Old shortcuts can still request retired locales.
+        if language_code != "zh":
             return False
-        path = Path(__file__).resolve().parent.parent / "locales" / f"{language_code}.json"
+        path = Path(__file__).resolve().parent.parent / "locales" / "zh.json"
         try:
             self.translations = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            print(f"Cannot load language: {language_code}")
             return False
         self.current_language = language_code
         return True

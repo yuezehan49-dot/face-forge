@@ -36,7 +36,14 @@ python -m pip install -r requirements.txt
 python run.py -l en
 ```
 
-On Windows, double-click [run-faceforge.bat](run-faceforge.bat). On macOS, double-click [启动幻颜.command](启动幻颜.command) after installation to launch with automatic language detection. The interface defaults to Simplified Chinese on Chinese systems and English elsewhere. Use `-l zh` or `-l en` to override it. The commands below use the virtual environment's Python interpreter.
+After installation, double-click [run-faceforge.bat](run-faceforge.bat) on Windows or [启动幻颜.command](启动幻颜.command) on macOS. If startup fails on Windows, the launcher keeps the error visible. Check the selected Python environment, dependencies and FFmpeg installation.
+
+**The interface and command-line help support English and Simplified Chinese.** Chinese systems default to Simplified Chinese. Other systems and shortcuts specifying an unsupported language use English. In the commands below, `python` refers to the interpreter in your virtual environment.
+
+| Task | English | 简体中文 |
+| --- | --- | --- |
+| Start the desktop app | `python run.py -l en` | `python run.py -l zh` |
+| Show grouped options and examples | `python run.py -l en --help` | `python run.py -l zh --help` |
 
 The first launch downloads the swap model from the [upstream Hugging Face repository](https://huggingface.co/hacksider/deep-live-cam). Face analysis, content screening and optional enhancement weights download when needed. Follow the terminal progress or use the [manual placement guide](models/instructions.txt).
 

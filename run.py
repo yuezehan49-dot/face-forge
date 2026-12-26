@@ -91,9 +91,6 @@ if sys.platform.startswith("linux"):
                 except OSError:
                     pass
 
-from modules import platform_info
-platform_info.print_banner()
-
 from modules import core
 
 if __name__ == '__main__':
