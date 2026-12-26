@@ -1,0 +1,33 @@
+幻颜 · FaceForge  /  Model setup
+
+使用前请阅读 README 的许可与授权说明。模型不包含在本仓库中。
+Review the README before use. No weights are bundled in this repository.
+
+初次使用会按需下载，手动安装时请保持文件名和下列位置。
+Downloads run on demand. For manual setup, keep the names and locations below.
+
+1. 换脸模型（二选一） / Face swap (choose one)
+   models/inswapper_128.onnx
+   models/inswapper_128_fp16.onnx
+   https://huggingface.co/hacksider/deep-live-cam/tree/main
+
+2. 人脸分析 / Face analysis
+   https://huggingface.co/hacksider/deep-live-cam/tree/main/buffalo_l/buffalo_l
+   把以下五个文件直接放入用户主目录下的 .insightface/models/buffalo_l/。
+   Place these files directly under ~/.insightface/models/buffalo_l/
+   (Windows: %USERPROFILE%\.insightface\models\buffalo_l\).
+   det_10g.onnx, w600k_r50.onnx, 2d106det.onnx, 1k3d68.onnx, genderage.onnx
+
+3. 内容检查 / Content screening
+   ~/.opennsfw2/weights/open_nsfw_weights.h5
+   https://github.com/bhky/opennsfw2/releases/tag/v0.1.0
+
+4. 画质增强（可选） / Enhancement (optional)
+   models/gfpgan-1024.onnx
+   models/GPEN-BFR-256.onnx
+   models/GPEN-BFR-512.onnx
+   https://huggingface.co/hacksider/deep-live-cam/tree/main
+
+InsightFace 预训练模型仅供非商业研究，请勿用于商业及侵权用途。
+InsightFace pretrained models are for non-commercial research only.
+https://pypi.org/project/insightface/0.7.3/
