@@ -14,6 +14,8 @@ tf_env/
 .tmp/
 temp/
 .venv/
+.faceforge-runtime/
+.faceforge-python.*/
 venv/
 env/
 workflow/
@@ -43,3 +45,4 @@ install.bat
 !media/*.png
 
 !run-faceforge.bat
+!check-faceforge.bat

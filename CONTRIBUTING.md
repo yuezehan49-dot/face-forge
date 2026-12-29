@@ -8,7 +8,7 @@ Install the [base dependencies](README.en.md) first, then run these checks in th
 python -m pip install pytest ruff
 python -m pytest tests/ -q
 python -m ruff check
-python -m compileall -q run.py modules
+python -m compileall -q run.py setup_faceforge.py modules
 ```
 
 新增界面文本请用 `_()` 包裹英文原文，更新 [中文词条](locales/zh.json)，保持格式占位符一致。请勿提交模型、用户设置、个人文件路径或未经授权的人脸。
@@ -23,6 +23,8 @@ Record the OS, execution provider, negotiated input size and FPS, driver and rec
 
 | 场景 / Scenario | 预期结果 / Expected result |
 | --- | --- |
+| 首次启动 / First launch | 将源码解压到新的可写目录，先取消一次，确认未安装。再次启动，确认后进入主窗口。Test cancellation in a clean folder, then confirm setup and wait for the main window. |
+| 重复启动 / Relaunch | 关闭后再次双击，确认不重复安装依赖。Reopen the app and check that setup skips completed downloads. |
 | 中文和英文 / Chinese and English | 启动时指定 `-l zh`、`-l en`，分别检查主窗口、预览、映射和提示。Check both languages in all windows and tooltips. |
 | 图片 / Images | 载入示例，对照预览并导出。开启映射后再导出一次。Compare and export the samples with mapping off and on. |
 | 视频 / Video | 选择带音轨的视频，用 ffprobe 核对时长、帧率和音频。Verify duration, FPS and audio with ffprobe. |

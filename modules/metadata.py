@@ -1,3 +1,3 @@
 name = "FaceForge"
 brand = "幻颜 · FaceForge"
-version = "0.1.1"
+version = "0.1.2"

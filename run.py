@@ -3,16 +3,20 @@
 import os
 import sys
 
-# Add the project root to PATH so bundled ffmpeg/ffprobe are found
-project_root = os.path.dirname(os.path.abspath(__file__))
-os.environ["PATH"] = os.pathsep.join(
-    [project_root, os.path.dirname(sys.executable), os.environ.get("PATH", "")]
-)
+if __name__ == "__main__" and sys.version_info < (3, 10):
+    sys.exit("请使用 Python 3.10 或更高版本。 / Python 3.10 or newer is required.")
+
+from modules.media_tools import configure_path
+
+configure_path()
+
+# These queries must also work before installing any native packages.
+inspection_only = any(arg in ("--check", "-v", "--version") for arg in sys.argv[1:])
 
 # On Windows, register NVIDIA CUDA DLL directories so onnxruntime-gpu can
 # find cuDNN/cublas. Python 3.8+ ignores PATH for extension-module native deps —
 # os.add_dll_directory() is required. Also keep PATH for child processes/ffmpeg.
-if sys.platform == "win32":
+if sys.platform == "win32" and not inspection_only:
     _site_packages = os.path.join(sys.prefix, "Lib", "site-packages")
     _torch_lib = os.path.join(_site_packages, "torch", "lib")
     _candidate_dirs = [_torch_lib]
@@ -68,7 +72,7 @@ if sys.platform == "win32":
 # cannot be set after Python starts, so we use ctypes.CDLL with RTLD_GLOBAL
 # instead. This makes symbols available to onnxruntime when it dlopens its
 # CUDA provider.
-if sys.platform.startswith("linux"):
+if sys.platform.startswith("linux") and not inspection_only:
     import ctypes
     import glob
     import sysconfig
@@ -91,7 +95,18 @@ if sys.platform.startswith("linux"):
                 except OSError:
                     pass
 
-from modules import core
+if __name__ == "__main__":
+    from modules.cli import parse_options, select_language
+    from modules.gettext import detect_language, _
 
-if __name__ == '__main__':
+    # Informational commands exit during parsing. For normal launches keep
+    # the original native library initialization order (Torch before ONNX).
+    if inspection_only or "-h" in sys.argv or "--help" in sys.argv:
+        parse_options(detect_language())
+    try:
+        from modules import core
+    except (ImportError, OSError) as error:
+        select_language(detect_language())
+        print(error, file=sys.stderr)
+        sys.exit(_("Could not load the application. Run python run.py --check to inspect the installation."))
     core.run()

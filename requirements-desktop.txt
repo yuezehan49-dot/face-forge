@@ -1,0 +1,4 @@
+# Standard desktop setup. Use prebuilt wheels, including InsightFace.
+-r requirements-common.txt
+insightface==1.0.1
+onnxruntime==1.28.0; sys_platform != 'darwin'

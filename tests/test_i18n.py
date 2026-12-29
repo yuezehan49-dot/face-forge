@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_chinese_catalog_is_complete():
     catalog = json.loads((ROOT / "locales/zh.json").read_text(encoding="utf-8"))
     keys = set()
-    for path in (ROOT / "modules").rglob("*.py"):
+    for path in [ROOT / "setup_faceforge.py", *(ROOT / "modules").rglob("*.py")]:
         for call in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if not isinstance(call, ast.Call) or not call.args:
                 continue

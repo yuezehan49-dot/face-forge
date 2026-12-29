@@ -13,9 +13,24 @@
 
 ## 安装与启动
 
-推荐 64 位 Python 3.12。先安装 [FFmpeg 6+](https://ffmpeg.org/download.html)，确保终端能运行 `ffmpeg -version` 和 `ffprobe -version`。InsightFace 可能需要编译 C++ 扩展。Windows 请准备 Visual Studio Build Tools 的「使用 C++ 的桌面开发」，macOS 可安装 Xcode 命令行工具。
+### 双击启动
 
-下载源码并解压，或克隆仓库。在含 `run.py` 的目录中执行以下命令。
+在 [GitHub Releases](https://github.com/yuezehan49-dot/face-forge/releases) 下载最新版的 `FaceForge-版本号-source.zip`，完整解压到可写的本地文件夹。打开包含 `run.py` 的目录，按下表操作。首次使用需要联网，预留几 GB 磁盘空间。安装时请保持窗口打开。
+
+| 系统 | 首次启动 | 只安装和检查，暂不启动 |
+| --- | --- | --- |
+| macOS（Apple Silicon 推荐 14 及以上） | 双击 [启动幻颜.command](启动幻颜.command)，按回车确认 | `/bin/zsh ./启动幻颜.command --setup` |
+| Windows 10/11 x64 | 双击 [run-faceforge.bat](run-faceforge.bat)，按 Y 确认 | `.\run-faceforge.bat --setup` |
+| Linux（已安装 64 位 Python 3.12） | 执行右侧命令，再运行 `.venv/bin/python run.py` | `python3.12 setup_faceforge.py` |
+
+启动器优先使用已有的项目环境。新安装时，Mac 和 Windows 会查找 Python 3.12，找不到时下载项目专用版本。随后自动创建 `.venv`、安装预编译依赖、补齐 FFmpeg 和 ffprobe 并检查环境。看到「正在启动幻颜」后，等待首次模型下载完成，进入主窗口点击 **载入示例**。以后双击同一文件即可。安装中断时重新双击即可重试。
+
+自动安装使用 CPU 或 Apple CoreML，不需要手动激活环境或修改系统 PATH。依赖来自 PyPI。按需获取的 [Python](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) 和 [视频工具](https://github.com/zackees/ffmpeg_bins/tree/df95abcb0ce6efff710dda5ef28a2f6f1dc21493/v8.0) 会在解压前校验 SHA-256。只想查看问题可用 `--check`，不会安装软件。遇到下载中断、旧环境或启动问题，可查看[安装排查](docs/使用指南.md#安装与重试)。
+
+<details>
+<summary>手动安装和自定义显卡环境</summary>
+
+如需 CUDA 或 DirectML，使用独立的项目副本按以下步骤安装，避免在自动安装的环境中混装不同的 ONNX Runtime。准备 64 位 Python 3.12 和 [FFmpeg 6+](https://ffmpeg.org/download.html)，确保 `ffmpeg -version` 与 `ffprobe -version` 均可运行。手动安装使用 InsightFace 0.7.3，可能需要 Visual Studio Build Tools 的 C++ 桌面开发工具或 Xcode 命令行工具。
 
 **Windows · PowerShell**
 
@@ -36,14 +51,19 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-安装完成后，Windows 可双击 [run-faceforge.bat](run-faceforge.bat)，macOS 可双击 [启动幻颜.command](启动幻颜.command)。Windows 启动失败时，窗口会保留错误信息。可按[常见问题](docs/使用指南.md#常见问题)逐项排查。
+自定义运行设备的后续步骤见[运行设备](#运行设备)。
+
+</details>
 
 **界面和命令行帮助支持简体中文和英文**。中文系统默认显示简体中文，其他系统默认显示英文。旧快捷方式指定了其他语言时会自动使用英文。下表中的 `python` 指虚拟环境里的解释器。
 
 | 操作 | 简体中文 | English |
 | --- | --- | --- |
+| 检查安装环境 | `python run.py -l zh --check` | `python run.py -l en --check` |
 | 启动桌面应用 | `python run.py -l zh` | `python run.py -l en` |
 | 查看分组帮助和示例 | `python run.py -l zh --help` | `python run.py -l en --help` |
+
+**安装后可双击检查环境**。Windows 使用 [check-faceforge.bat](check-faceforge.bat)，macOS 使用 [检查环境.command](检查环境.command)。也可以运行 `python run.py --check`。它会查找核心 Python 模块、运行 FFmpeg 和 ffprobe 的版本查询，并检查已有模型文件。它不会下载模型、读取照片或打开摄像头。若提示「基础环境检查通过」，即可试用示例。首次使用时才会下载的模型会单独列出。遇到缺项可查看[环境检查说明](docs/使用指南.md#环境检查)。
 
 首次启动时，幻颜会自动下载缺少的换脸模型。首次分析人脸、检查内容或开启增强时会继续下载相应权重。下载期间请留意终端进度。网络受限时可按[模型放置清单](models/instructions.txt)手动安装。
 
@@ -111,7 +131,7 @@ python -m pytest tests/ -q
 python -m ruff check
 ```
 
-自动化测试使用模拟摄像头和无害样本，无需真实驱动。参阅[常见问题](docs/使用指南.md#常见问题)和[实机验收步骤](CONTRIBUTING.md)。本版本以源码运行，不含安装包或预训练模型。
+自动化测试使用模拟摄像头和无害样本，无需真实驱动。参阅[常见问题](docs/使用指南.md#常见问题)和[实机验收步骤](CONTRIBUTING.md)。本版本以源码运行，含自动安装脚本，不含预训练模型或独立应用安装包。
 
 ## 免责声明与伦理
 

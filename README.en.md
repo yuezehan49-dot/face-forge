@@ -13,9 +13,24 @@ FaceForge is a free, open-source desktop app with English and Simplified Chinese
 
 ## Installation
 
-Use 64-bit Python 3.12 and [FFmpeg 6+](https://ffmpeg.org/download.html). Check that both `ffmpeg -version` and `ffprobe -version` work in a terminal. Building InsightFace may require a C++ compiler. Install the Desktop development with C++ workload from Visual Studio Build Tools on Windows, or Xcode Command Line Tools on macOS.
+### Double-click to start
 
-Extract the source archive or clone the repository. Run the following in the directory containing `run.py`.
+Download the latest `FaceForge-<version>-source.zip` from [GitHub Releases](https://github.com/yuezehan49-dot/face-forge/releases) and extract it to a writable local folder. Open the folder containing `run.py`. Allow a few GB of free space and keep the terminal open during the first online setup.
+
+| Platform | First launch | Install and check without opening the app |
+| --- | --- | --- |
+| macOS (14+ recommended on Apple Silicon) | Double-click [启动幻颜.command](启动幻颜.command) and press Return | `/bin/zsh ./启动幻颜.command --setup` |
+| Windows 10/11 x64 | Double-click [run-faceforge.bat](run-faceforge.bat) and press Y | `.\run-faceforge.bat --setup` |
+| Linux with 64-bit Python 3.12 | Run the command on the right, then `.venv/bin/python run.py` | `python3.12 setup_faceforge.py` |
+
+The launcher reuses the project environment. On a fresh Mac or Windows installation, it looks for Python 3.12 and downloads a local copy if needed. It creates `.venv`, installs prebuilt dependencies, supplies missing FFmpeg tools and checks the result. After **Starting FaceForge**, wait for the first model download and click **Load example**. Use the same launcher for later sessions or to retry an interrupted setup.
+
+Automatic setup uses CPU or Apple CoreML. No manual activation or system PATH changes are needed. Packages come from PyPI. The launcher verifies the SHA-256 digests of the optional [Python runtime](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) and [video tools](https://github.com/zackees/ffmpeg_bins/tree/df95abcb0ce6efff710dda5ef28a2f6f1dc21493/v8.0) before extraction. Use `--check` for a read-only inspection. If the project has moved or contains a broken environment, keep the old directory and try a fresh extraction.
+
+<details>
+<summary>Manual setup and custom GPU environments</summary>
+
+For CUDA or DirectML, use a separate project copy and follow the steps below to avoid mixing ONNX Runtime packages. Prepare 64-bit Python 3.12 and [FFmpeg 6+](https://ffmpeg.org/download.html). Verify that `ffmpeg -version` and `ffprobe -version` both work. The manual path uses InsightFace 0.7.3 and may require Visual Studio Build Tools with Desktop development with C++ on Windows or Xcode Command Line Tools on macOS.
 
 **Windows · PowerShell**
 
@@ -36,14 +51,19 @@ python -m pip install -r requirements.txt
 python run.py -l en
 ```
 
-After installation, double-click [run-faceforge.bat](run-faceforge.bat) on Windows or [启动幻颜.command](启动幻颜.command) on macOS. If startup fails on Windows, the launcher keeps the error visible. Check the selected Python environment, dependencies and FFmpeg installation.
+Continue with the [acceleration options](#acceleration) for your hardware.
+
+</details>
 
 **The interface and command-line help support English and Simplified Chinese.** Chinese systems default to Simplified Chinese. Other systems and shortcuts specifying an unsupported language use English. In the commands below, `python` refers to the interpreter in your virtual environment.
 
 | Task | English | 简体中文 |
 | --- | --- | --- |
+| Check the installation | `python run.py -l en --check` | `python run.py -l zh --check` |
 | Start the desktop app | `python run.py -l en` | `python run.py -l zh` |
 | Show grouped options and examples | `python run.py -l en --help` | `python run.py -l zh --help` |
+
+**Check your installation** by double-clicking [check-faceforge.bat](check-faceforge.bat) on Windows or [检查环境.command](检查环境.command) on macOS. You can also run `python run.py -l en --check`. This lists missing Python modules, runs version checks for FFmpeg and ffprobe, and inspects local model files. It works without the desktop dependencies, downloads nothing and leaves photos and cameras untouched. Missing weights that download on first use are informational. A failed check returns exit code 1. Follow the printed guidance, then repeat the check. Passing these checks does not verify GPU drivers or run inference.
 
 On first launch, FaceForge downloads the face swap model if it is missing. Face analysis, content screening and optional enhancement weights download when needed. Follow the terminal progress or use the [manual placement guide](models/instructions.txt).
 
@@ -119,7 +139,7 @@ python -m pytest tests/ -q
 python -m ruff check
 ```
 
-The tests use simulated devices. See [manual checks](CONTRIBUTING.md) and the [illustrated Chinese guide](docs/使用指南.md). This source distribution includes no installer or pretrained weights.
+The tests use simulated devices. See [manual checks](CONTRIBUTING.md) and the [illustrated Chinese guide](docs/使用指南.md). This source archive includes setup scripts. It does not bundle pretrained weights or a standalone installer.
 
 - **Camera unavailable** — check OS permissions, close applications holding the device, refresh the list and restart Live after changing capture resolution.
 - **Model download or screening error** — check connectivity, certificates, disk space, installed dependencies and the [model locations](models/instructions.txt). Screening errors stop processing.
