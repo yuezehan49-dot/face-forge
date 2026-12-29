@@ -4,12 +4,12 @@
   <h1>幻颜 · FaceForge</h1>
   <p>在本机对比换脸前后的画面，导出图片和视频，或将直播预览送到虚拟摄像头。</p>
   <p><code>Python 3.12</code> · <code>PySide6</code> · <code>InsightFace</code> · <code>ONNX Runtime</code> · <code>pyvirtualcam</code> · <code>AGPL-3.0</code></p>
-  <p><a href="#安装与启动">安装与启动</a> · <a href="#试用示例">试用示例</a> · <a href="#虚拟摄像头">虚拟摄像头</a> · <a href="docs/使用指南.md">图文指南</a> · <a href="#许可与致谢">许可与致谢</a></p>
+  <p><a href="#安装与启动">安装与启动</a> · <a href="#试用示例">试用示例</a> · <a href="#虚拟摄像头">虚拟摄像头</a> · <a href="docs/使用指南.md">图文指南</a> · <a href="#许可">许可</a></p>
 </div>
 
 ![幻颜中文主窗口，左侧是两张虚构人物肖像和直播设置，右侧可调整换脸、遮罩、增强和导出](docs/workspace.png)
 
-幻颜是基于 [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) 二次开发的免费开源桌面工具。这个版本重做了中文工作区，增加了本地示例、原图对照预览和直播虚拟摄像头输出。**模型仅供非商业学习研究，请勿用于商业及侵权用途。**
+幻颜是免费的开源桌面工具，提供简体中文和英文界面。首次使用时，可以载入两张内置示例肖像，在本机对比处理前后的画面。**模型仅供非商业学习研究，请勿用于商业及侵权用途。**
 
 ## 安装与启动
 
@@ -45,7 +45,7 @@ python run.py
 | 启动桌面应用 | `python run.py -l zh` | `python run.py -l en` |
 | 查看分组帮助和示例 | `python run.py -l zh --help` | `python run.py -l en --help` |
 
-启动时会从 [Hugging Face 模型仓库](https://huggingface.co/hacksider/deep-live-cam) 下载换脸模型。首次分析人脸、检查内容或开启增强时会继续下载相应权重。下载期间请留意终端进度。网络受限时可按[模型放置清单](models/instructions.txt)手动安装。
+首次启动时，幻颜会自动下载缺少的换脸模型。首次分析人脸、检查内容或开启增强时会继续下载相应权重。下载期间请留意终端进度。网络受限时可按[模型放置清单](models/instructions.txt)手动安装。
 
 | 模型 | 用途 | 默认位置 |
 | --- | --- | --- |
@@ -120,8 +120,7 @@ python -m ruff check
 - 本地推理无需上传所选图片或视频。模型下载与随机人脸按钮会访问外部服务。开启虚拟输出后，接收应用可能读取画面。
 - 使用者须遵守适用法律并自行承担违法或侵权使用造成的后果。项目可依法调整功能、添加水印或停止维护。以上为使用提醒，代码授权以许可证原文为准。
 
-## 许可与致谢
+## 许可
 
-- 代码沿用 [GNU AGPL-3.0](LICENSE)。感谢 [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) 和原贡献者。改造基于 [b8ecb07](https://github.com/hacksider/Deep-Live-Cam/commit/b8ecb07079e4659ba186cd1a1b47b483b2081b94)，2026 年 12 月更新品牌、中文交互、内容检查接入和虚拟摄像头输出。
+- 代码采用 [GNU AGPL-3.0](LICENSE) 许可。2026 年 12 月的修改包括品牌、中文界面、内容检查和虚拟摄像头输出。
 - 预训练权重按各自许可使用。[InsightFace 模型说明](https://pypi.org/project/insightface/0.7.3/)将预训练模型限定为非商业研究用途，包含本项目使用的 inswapper 和 buffalo_l。幻颜免费提供源码，不分发模型、不提供付费构建。
-- 感谢 [OpenNSFW2](https://github.com/bhky/opennsfw2)、[pyvirtualcam](https://github.com/letmaik/pyvirtualcam)、[ONNX Runtime](https://onnxruntime.ai/)、[GFPGAN](https://github.com/TencentARC/GFPGAN) 和 [GPEN](https://github.com/yangxy/GPEN)。

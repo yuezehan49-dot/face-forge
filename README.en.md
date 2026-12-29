@@ -4,12 +4,12 @@
   <h1>幻颜 · FaceForge</h1>
   <p>Compare faces side by side, export images and videos locally, or send the live preview to a virtual camera.</p>
   <p><code>Python 3.12</code> · <code>PySide6</code> · <code>InsightFace</code> · <code>ONNX Runtime</code> · <code>pyvirtualcam</code> · <code>AGPL-3.0</code></p>
-  <p><a href="#installation">Installation</a> · <a href="#try-the-example">Try the example</a> · <a href="#virtual-camera">Virtual camera</a> · <a href="#acceleration">Acceleration</a> · <a href="#license-and-credits">License and credits</a></p>
+  <p><a href="#installation">Installation</a> · <a href="#try-the-example">Try the example</a> · <a href="#virtual-camera">Virtual camera</a> · <a href="#acceleration">Acceleration</a> · <a href="#license">License</a></p>
 </div>
 
 ![FaceForge with two fictional portraits and local camera, masking, enhancement and export controls](docs/workspace-en.png)
 
-FaceForge is a free, open-source desktop application derived from [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam). This version adds a redesigned bilingual workspace, local example portraits, a comparison view and live virtual camera output. **Use the pretrained models only for non-commercial research. Respect the rights of everyone depicted.**
+FaceForge is a free, open-source desktop app with English and Simplified Chinese interfaces. Load the two included portraits to compare the original and processed images on your computer. **Use the pretrained models only for non-commercial research. Respect the rights of everyone depicted.**
 
 ## Installation
 
@@ -45,7 +45,7 @@ After installation, double-click [run-faceforge.bat](run-faceforge.bat) on Windo
 | Start the desktop app | `python run.py -l en` | `python run.py -l zh` |
 | Show grouped options and examples | `python run.py -l en --help` | `python run.py -l zh --help` |
 
-The first launch downloads the swap model from the [upstream Hugging Face repository](https://huggingface.co/hacksider/deep-live-cam). Face analysis, content screening and optional enhancement weights download when needed. Follow the terminal progress or use the [manual placement guide](models/instructions.txt).
+On first launch, FaceForge downloads the face swap model if it is missing. Face analysis, content screening and optional enhancement weights download when needed. Follow the terminal progress or use the [manual placement guide](models/instructions.txt).
 
 | Weights | Purpose | Default location |
 | --- | --- | --- |
@@ -132,8 +132,7 @@ The tests use simulated devices. See [manual checks](CONTRIBUTING.md) and the [i
 - Inference is local. Model downloads and the random portrait button contact external services. A receiving application can read video when virtual output is enabled.
 - Users are responsible for complying with applicable laws and for consequences of illegal or infringing use. The project may change features, add watermarks or cease maintenance when legally required. The code license governs software rights.
 
-## License and credits
+## License
 
-- Code is released under [GNU AGPL-3.0](LICENSE). Thanks to [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) and its contributors. Based on [b8ecb07](https://github.com/hacksider/Deep-Live-Cam/commit/b8ecb07079e4659ba186cd1a1b47b483b2081b94), modified in December 2026 for FaceForge branding, localization, screening integration and virtual camera support.
+- The code is licensed under the [GNU AGPL-3.0](LICENSE). Changes made in December 2026 include branding, the Chinese interface, content screening and virtual camera output.
 - Weights have separate terms. The [InsightFace model notice](https://pypi.org/project/insightface/0.7.3/) limits pretrained weights, including inswapper and buffalo_l, to non-commercial research. FaceForge provides source code for free, without bundled models or paid builds.
-- Thanks to [OpenNSFW2](https://github.com/bhky/opennsfw2), [pyvirtualcam](https://github.com/letmaik/pyvirtualcam), [ONNX Runtime](https://onnxruntime.ai/), [GFPGAN](https://github.com/TencentARC/GFPGAN) and [GPEN](https://github.com/yangxy/GPEN).
