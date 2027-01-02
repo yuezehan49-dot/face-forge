@@ -1,7 +1,7 @@
 # Manual installation with support for alternative ONNX Runtime builds.
 -r requirements-common.txt
 insightface==0.7.3
-opencv-python-headless==4.14.0.94; sys_platform != 'darwin' or platform_machine != 'x86_64'
-opencv-python-headless==4.11.0.86; sys_platform == 'darwin' and platform_machine == 'x86_64'
+opencv-python-headless==5.1.0.95; sys_platform != 'darwin' or platform_machine != 'x86_64'
+opencv-python-headless==5.1.0.95; sys_platform == 'darwin' and platform_machine == 'x86_64'
 # CUDA 13 builds. Install requirements-cuda.txt for the matching PyTorch runtime.
 onnxruntime-gpu==1.30.0; sys_platform != 'darwin'
